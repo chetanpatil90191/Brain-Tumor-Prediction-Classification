@@ -1,0 +1,53 @@
+{
+  "sage": {
+    "val": 0.9765886287625418,
+    "test": 0.9565217391304348
+  },
+  "mlp": {
+    "val": 0.9698996655518395,
+    "test": 0.9531772575250836
+  },
+  "knn_vote": {
+    "test": 0.9331103678929766
+  },
+  "cnn_argmax_on_same_nodes": {
+    "test": 0.919732441471572
+  },
+  "sage_confusion_matrix": [
+    [
+      67,
+      4,
+      0,
+      3
+    ],
+    [
+      1,
+      69,
+      2,
+      0
+    ],
+    [
+      1,
+      0,
+      78,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      72
+    ]
+  ],
+  "nodes": 1501,
+  "k": 5,
+  "hidden": 64,
+  "epochs": 300,
+  "split": [
+    903,
+    299,
+    299
+  ],
+  "seed": 7,
+  "caveat": "Features come from a CNN that was trained on a different random split of the same images, so some test nodes were CNN-training images; treat as a prototype benchmark, not clinical evidence."
+}

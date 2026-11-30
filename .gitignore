@@ -1,0 +1,28 @@
+# Node dependencies
+node_modules/
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Build files
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

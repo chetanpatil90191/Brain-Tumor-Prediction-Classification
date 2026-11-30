@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16.5px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #e8ecf1;
+  color: #111827;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #dfe4eb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b0bac7;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8d99a8;
+}
+
+@layer components {
+
+  /* Flat, matte clinical card surface (no glossy shadows) */
+  .card {
+    background-color: #fafbfc;
+    border: 1px solid #cbd3de;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #dde3ec;
+    padding: 0.95rem 1.35rem;
+    background-color: #f4f6f9;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+  }
+
+  .pill-badge {
+    border-radius: 5px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary {
+    background-color: #1e4e5f;
+    color: #ffffff !important;
+    border: 1px solid #163b48;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: background-color 0.15s ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: #163b48;
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .input-field {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid #bec7d4;
+    background-color: #ffffff;
+    padding: 0.58rem 0.85rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #111827;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .input-field::placeholder {
+    color: #6b7280;
+  }
+
+  .input-field:focus {
+    border-color: #1e4e5f;
+    box-shadow: 0 0 0 2px rgba(30, 78, 95, 0.15);
+  }
+
+  .symptom-btn {
+    border-radius: 6px;
+    border: 1px solid #c8d0dc;
+    background-color: #f1f4f8;
+    padding: 0.62rem 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #1f2937;
+    text-align: left;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .symptom-btn:hover {
+    border-color: #9ca7b8;
+    background-color: #e6ebf2;
+    color: #111827;
+  }
+
+  .symptom-btn-active {
+    border-color: #1e4e5f;
+    background-color: #e2eef2;
+    color: #123642;
+    font-weight: 600;
+  }
+}
+
+/* Adapt inner dark-mode utilities to matte light surfaces while keeping .btn-primary text white */
+main .text-white:not(.btn-primary):not(.btn-primary *) {
+  color: #111827 !important;
+}
+
+main .text-slate-200 {
+  color: #1f2937 !important;
+}
+
+main .text-slate-300 {
+  color: #374151 !important;
+}
+
+main .text-slate-400 {
+  color: #4b5563 !important;
+}
+
+main .text-slate-500 {
+  color: #6b7280 !important;
+}
+
+main .text-cyan-400,
+main .text-cyan-300 {
+  color: #1e4e5f !important;
+}
+
+main .text-teal-400,
+main .text-teal-300,
+main .text-teal-200 {
+  color: #1e4e5f !important;
+}
+
+main .text-green-400 {
+  color: #15803d !important;
+}
+
+main .text-amber-400,
+main .text-amber-300 {
+  color: #b45309 !important;
+}
+
+main .text-red-400,
+main .text-red-300 {
+  color: #b91c1c !important;
+}
+
+main .bg-navy-950\/60,
+main .bg-navy-900\/60,
+main .bg-navy-900\/50,
+main .bg-navy-900\/40,
+main .bg-navy-800,
+main .bg-slate-800,
+main .bg-slate-800\/40,
+main .bg-white\/\[0\.03\] {
+  background-color: #eef1f6 !important;
+}
+
+main .bg-cyan-500\/10,
+main .bg-cyan-500\/5,
+main .bg-teal-500\/10,
+main .bg-teal-500\/5 {
+  background-color: #e6eff3 !important;
+}
+
+main .border-slate-700\/60,
+main .border-slate-700\/50,
+main .border-slate-700\/40,
+main .border-slate-600\/70 {
+  border-color: #cbd3de !important;
+}
+
+main .border-cyan-500\/40,
+main .border-cyan-500\/35,
+main .border-cyan-500\/30 {
+  border-color: #9ec0cc !important;
+}
+
+main .bg-gradient-to-r.from-cyan-500.to-blue-500 {
+  background-image: none !important;
+  background-color: #1e4e5f !important;
+  color: #ffffff !important;
+  border-radius: 7px !important;
+}
+
+main .bg-gradient-to-r.from-cyan-500.to-blue-500:hover {
+  background-color: #163b48 !important;
+}
+
+@media print {
+  html {
+    font-size: 13.5px;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

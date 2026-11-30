@@ -1,0 +1,39 @@
+{
+  "name": "neuro-oncology-ai-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/copy-ort-assets.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-ort-assets.mjs",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "postbuild": "node scripts/check-model.mjs",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:parity": "python training/verify_browser_parity.py",
+    "test:gnn": "node scripts/gnn-check.mjs",
+    "test:seg": "node scripts/seg-check.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "mammoth": "^1.12.3",
+    "onnxruntime-web": "^1.20.1",
+    "pdfjs-dist": "^6.3.289",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-force-graph-2d": "^1.27.0",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "playwright": "^1.49.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.5"
+  }
+}
